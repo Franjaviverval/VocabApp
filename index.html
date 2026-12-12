@@ -7,14 +7,21 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <article class="pantalla" id="bienvenida">
+    <article class="pantalla" id="pantalla-1">
         <header class="header">
             <h2 class="header__texto">Pantalla 1 · Bienvenida</h2>
             <p class="header__texto">index.html</p>
         </header>
-        <section class="pantalla__contenido">
-            <p class="pantalla__texto grande">¡Bienvenido/a a VocabApp!</p>
+        <section class="pantalla__contenido" id="bienvenida">
+            <p class="pantalla__grande">¡Bienvenido/a a VocabApp!</p>
             <p class="pantalla__texto">Pulsa <span class="negrita">Ctrl + F10</span> o espera 5 segundos</p>
+        </section>
+        <section class="pantalla__contenido" id="acceso">
+            <form>
+                <label for="acceso-usuario" class="form__label">Usuario</label>
+                <input type="text" class="form__input" name="usuario" id="acceso-usuario" placeholder="usuario1">
+            </form>
+            <p class="pantalla__pequenyo error" id="acceso-error">El usuario no tiene un formato válido (5-15 caracteres, empieza por letra, al menos un dígito)</p>
         </section>
     </article>
 </body>

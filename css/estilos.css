@@ -8,6 +8,8 @@
     --color-claro: #F4FFFF;
     --color-blanco: #FFFFFF;
     --color-negrita: #242424;
+    --color-error: #940D36;
+
 }
 
 .pantalla{
@@ -33,23 +35,45 @@
     font-weight: bold;
 }
 
+.pantalla__texto{
+    font-size: clamp(0.75rem, 0.5rem + 1dvw, 2rem);
+}
+
+.pantalla__grande{
+    font-size: clamp(1.5rem, 1.5rem + 1.5dvw, 3rem);
+}
+
+.pantalla__pequenyo{
+    font-size: clamp(0.6rem, 0.25rem + 0.75dvw, 1rem);
+}
+
+.negrita{
+    font-weight: bold;
+}
+
+.error{
+    color: var(--color-error);
+}
+
+form{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.form__label, .form__input{
+    font-size: clamp(0.75rem, 0.5rem + 1dvw, 2rem);
+}
+
+.form__input{
+    text-align: center;
+}
+
 .pantalla__contenido{
-    min-height: 50dvh;
+    min-height: 50dvh;       
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 25px;
-}
-
-.pantalla__texto{
-    font-size: clamp(0.75rem, 0.5rem + 1dvw, 2rem);
-}
-
-.grande{
-    font-size: clamp(1.5rem, 1.5rem + 1.5dvw, 3rem);
-}
-
-.negrita{
-    font-weight: bold;
 }
