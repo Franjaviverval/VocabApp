@@ -10,6 +10,10 @@
     --color-negrita: #242424;
     --color-error: #940D36;
 
+    --fuente-importante: clamp(1rem, 0.75rem + 1dvw, 3rem);
+    --fuente-grande: clamp(1.5rem, 1.5rem + 1.5dvw, 3rem);    
+    --fuente-normal: clamp(0.75rem, 0.5rem + 1dvw, 2rem);
+    --fuente-pequenya: clamp(0.6rem, 0.25rem + 0.75dvw, 1rem);
 }
 
 .pantalla{
@@ -31,20 +35,20 @@
 }
 
 .header__texto{
-    font-size: clamp(1rem, 0.75rem + 1dvw, 3rem);
+    font-size: var(--fuente-importante);
     font-weight: bold;
 }
 
 .pantalla__texto{
-    font-size: clamp(0.75rem, 0.5rem + 1dvw, 2rem);
+    font-size: var(--fuente-normal);
 }
 
 .pantalla__grande{
-    font-size: clamp(1.5rem, 1.5rem + 1.5dvw, 3rem);
+    font-size: var(--fuente-grande);
 }
 
 .pantalla__pequenyo{
-    font-size: clamp(0.6rem, 0.25rem + 0.75dvw, 1rem);
+    font-size: var(--fuente-pequenya);
 }
 
 .negrita{
@@ -62,7 +66,7 @@ form{
 }
 
 .form__label, .form__input{
-    font-size: clamp(0.75rem, 0.5rem + 1dvw, 2rem);
+    font-size: var(--fuente-normal);
 }
 
 .form__input{
@@ -75,5 +79,15 @@ form{
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 25px;
+    gap: 30px;
+}
+
+.boton{
+    font-size: var(--fuente-normal);
+    padding: 5px 15px;
+}
+
+.nav-horizontal{
+    display: flex;
+    gap: 30px;
 }

@@ -1,4 +1,5 @@
 "use strict"
+import { iniciarInicio } from "./inicio.js";
 
 let temporizador;
 
@@ -24,6 +25,10 @@ function mostrarAcceso() {
     document.querySelector('#acceso-error').style.display = 'none';
 }
 
+function ocultarBienvenida(){
+    document.querySelector('#pantalla-1').style.display = 'none';
+}
+
 //Cargar Secciones
 function cargarBienvenida() {
     mostrarBienvenida();
@@ -37,9 +42,9 @@ function cargarAcceso() {
     clearTimeout(temporizador);
     document.removeEventListener('keydown', teclasPulsadas);
     document.querySelector('#acceso-usuario').addEventListener('blur', validarFormulario);
-    document.querySelector('#acceso-usuario').addEventListener('keydown', (e) => {        
+    document.querySelector('#acceso-usuario').addEventListener('keydown', (e) => {
         document.querySelector('#acceso-error').style.display = 'none';
-        if (e.key === 'Enter'){
+        if (e.key === 'Enter') {
             e.preventDefault();
             validarFormulario();
         }
@@ -54,12 +59,8 @@ function validarFormulario() {
     const entrada = document.querySelector('#acceso-usuario').value;
     if (expresion1.test(entrada) && expresion2.test(entrada)) {
         document.querySelector('#acceso-error').style.display = 'none';
-        /*TODO
-            - Guardar el usuario en una cookie en minusculas
-            - Cambiar a la siguiente ventana
-            - Revisar si se cumplen los requisitos del 0 al 7, que he llegado a esta parte con bastante sueño.
-            - Valorar crear una funcion para ocular o mostrar elementos.
-        */
+       ocultarBienvenida();
+       iniciarInicio(document.querySelector('#acceso-usuario').value.trim().toLowerCase());
     }
     else {
         document.querySelector('#acceso-error').style.display = 'block';
