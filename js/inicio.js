@@ -6,28 +6,25 @@ function mostrarInicio(){
    document.querySelector('#pantalla-2').style.display = 'block';
 }
 
-
 function cargarDatos(usuario){
-   document.querySelector('.nombre-usuario').textContent = usuario;
-   const datos = new Datos();
+   document.querySelector('.nombre-usuario').textContent = usuario;   
 
-   if(!datos.existeUsuario(usuario)){
+   if(!Datos.existeUsuario(usuario)){
       document.querySelector('.fecha').textContent = 'Es tu primera visita';
-      datos.crearUsuario(usuario);
+      Datos.crearUsuario(usuario);
    }
    else{
-      const fecha = datos.getFecha(usuario);
-      document.querySelector('.fecha-visita').textContent = fecha.fecha;
-      document.querySelector('.hora-visita').textContent = fecha.hora;
+      const fecha = Datos.getFecha(usuario);     
+      document.querySelector('.fecha').textContent = `Tu última visita fue el ${fecha.fecha} a las ${fecha.hora}`;     
    }
 
-   datos.addFecha(usuario);
+   Datos.addFecha(usuario);
 }
 
 function redirigirTarjetas(){
    document.querySelector('#btn-tarjetas').removeEventListener('click', redirigirTarjetas);
-    document.querySelector('#pantalla-2').style.display = 'none';
-   //TODO redirigir a la ventaja tarjetas
+   document.querySelector('#pantalla-2').style.display = 'none';
+   //TODO redirigir a la ventana tarjetas
 }
 
 export function iniciarInicio(usuario){

@@ -1,4 +1,7 @@
 "use strict"
+import { setCookie } from "./cookies.js";
+import { getCookie } from "./cookies.js";
+
 
 export function ocultarPantallas() {
    const pantallas = document.querySelectorAll('.pantalla');
@@ -7,34 +10,9 @@ export function ocultarPantallas() {
       pantalla.style.display = 'none';
 }
 
-function setCookie(cname, cvalue, exdays) {
-   const d = new Date(); //fecha actual
-   d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000)); //Indicamos que caduque a los exdays
-   let expires = "expires=" + d.toUTCString();
-
-   document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/"; //Establecmos la cookie
-}
-
-function getCookie(cname) {
-   let name = cname + "=";
-   let decodedCookie = decodeURIComponent(document.cookie); //Usamos el codeURIComponent para formatear caracteres especiales
-   let ca = decodedCookie.split(';');                       //Creamos un array de cookies
-
-   for (let i = 0; i < ca.length; i++) {                    //Recorremos todas las cookies
-      let c = ca[i];
-      while (c.charAt(0) == ' ') {
-         c = c.substring(1);
-      }
-      if (c.indexOf(name) == 0) {                          //Si encontramos nuestra cookie la devolvemos
-         return c.substring(name.length, c.length);
-      }
-   }
-
-   return "";                                              //Si no la hemos encontrado devolvemos cadena vacia
-}
-
-function formatearFecha(fecha){
-   const dia = String(fecha.getDate()).padStart(2, '0');
+//convierte la cadena devuelta por Date() en un objeto con los atributos fecha y hora en el formato que queremos
+function formatearFecha(fecha) {                        
+   const dia = String(fecha.getDate()).padStart(2, '0'); //tam minimo de 2 rellenos con o al inicio
    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
    const año = fecha.getFullYear();
 
@@ -49,49 +27,55 @@ function formatearFecha(fecha){
 }
 
 export class Datos {
-
-   existeUsuario(usuario) {
+   static existeUsuario(usuario) {
       return getCookie(usuario) != '';
    }
 
-   crearUsuario(usuario) {
-      const nuevoUsuario = {                                //Jugaremos con el formato JSON para leerlo y modificarlo facilmente
+   static guardarDatos(usuario, datos) {
+      setCookie(usuario, JSON.stringify(datos), 90);        //Convertimos nuestro JSON a string para guardarlo en la cookie
+   }
+
+   static obtenerDatos(usuario) {
+      try {
+         const datos = getCookie(usuario);
+         return datos ? JSON.parse(datos) : null;           //Si hay datos los devolvemos convertidos en JSON, si no null
+      }
+      catch (error) {
+         return null;                                       //Si fallara algo en la obtencion tambien devolvemos null
+      }
+   }
+
+   static crearUsuario(usuario) {
+      const nuevoUsuario = {                                //Trabajaremos con el formato JSON para leerlo y modificarlo facilmente
          ultimaSesion: "",
          palabras: {}
-      }
-      setCookie(usuario, JSON.stringify(nuevoUsuario), 90); //Guardaremos nuestro JSON en modo cadena
+      };
+
+      this.guardarDatos(usuario, nuevoUsuario);
    }
 
-   addTarjeta(usuario, palabra, traduccion){
-      const user = getCookie(usuario);
+   static addTarjeta(usuario, palabra, traduccion) {
+     const datosUsuario = this.obtenerDatos(usuario);
+      if (!datosUsuario) return false;
 
-      if(user == '')
-         return false;
+      datosUsuario.palabras[palabra] = traduccion;        //Incluimos la nueva palabra con su traduccion, o la modificamos si ya existia
+      this.guardarDatos(usuario, datosUsuario);
 
-     const datosUsuario = JSON.parse(user);                 //Convertimos la cadena con el valor del usuario a JSON
-     datosUsuario.palabras[palabra] = traduccion;           //añadimos la nueva palabra
-     setCookie(usuario, JSON.stringify(datosUsuario), 90);  //Guardamos de nuevo en la cookie convirtiendo nuestro JSON a String
-     return true;
+      return true;
    }
 
-   addFecha(usuario){
-      const user = getCookie(usuario);
+   static addFecha(usuario) {
+      const datosUsuario = this.obtenerDatos(usuario);
+      if (!datosUsuario) return "";
 
-      if(user == '')
-         return;
-      const datosUsuario = JSON.parse(user);
-
-      datosUsuario.ultimaSesion = new Date();
-      setCookie(usuario, JSON.stringify(datosUsuario), 90);
+      datosUsuario.ultimaSesion = new Date();            //Le ponemos la fecha actual
+      this.guardarDatos(usuario, datosUsuario);
    }
 
-   getFecha(usuario){
-      const user = getCookie(usuario);
-
-      if(user == '')
-         return "";
-
-      const datosUsuario = JSON.parse(user);
+   static getFecha(usuario) {
+      const datosUsuario = this.obtenerDatos(usuario);
+      if (!datosUsuario) return "";
+      
       //pasamos un Date a formatear para que pueda usar los metodos de getHours getMinutes...
       return formatearFecha(new Date(datosUsuario.ultimaSesion)); //Devolvemos un objeto con la fecha ya formateada.
    }
