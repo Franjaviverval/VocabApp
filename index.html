@@ -41,5 +41,53 @@
             </nav>
         </section>
     </article>
+
+    <article class="pantalla" id="pantalla-3">
+        <header class="header">
+            <h2 class="header__texto">Pantalla 3 · Tarjetas</h2>
+        </header>
+            <section class="pantalla__contenido pantalla__contenido--completa" id="tarjetas">
+                <article class="form-contenedor">
+                    <form class="form form--tabla">
+                        <label for="tarjetas-palabra" class="form__label">Palabra</label>
+                        <input type="text" name="palabra" id="tarjetas-palabra" class="form__input" placeholder="house">
+                        <label for="tarjetas-traduccion" class="form__label">Traducción</label>
+                        <input type="text" name="traduccion" id="tarjetas-traduccion" class="form__input" placeholder="casa">
+                        <label for="tarjetas-categoria" class="form__label">Categoría</label>
+                        <select name="categoria" id="tarjetas-categoria" class="form__select form__input">
+                            <option value="" class="form__option">Elige una categoría</option>
+                            <option value="sustantivo" class="form__option">Sustantivo</option>
+                            <option value="verbo" class="form__option">Verbo</option>
+                            <option value="adjetivo" class="form__option">Adjetivo</option>
+                            <option value="expresion" class="form__option">Expresión</option>
+                        </select>
+                        <label for="tarjetas-dificultad" class="form__label">Dificultad</label>
+                        <input type="text" name="dificultad" id="tarjetas-dificultad" class="form__input" placeholder="3">
+                        <nav class="form__nav nav-horizontal">
+                            <button type="button" class="boton">Atrás</button>
+                            <button type="button" class="boton">Guardar</button>
+                        </nav>
+                    </form>
+                </article>
+                <article class="tabla-contenedor">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Palabra</th>
+                                <th>Traducción</th>
+                                <th>Categoría</th>
+                                <th>Dif.</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                        </tbody>
+                    </table>
+                    <p class="negrita pantalla__texto">Tarjetas guardadas: <span id="tarjetas-guardadas">0</span></p>
+                </article>
+            </section>
+    </article>
+
 </body>
 </html>

@@ -1,6 +1,7 @@
 "use strict"
 
 import { Datos } from "./utilidades.js";
+import { iniciarTarjetas } from "./tarjetas.js";
 
 function mostrarInicio(){
    document.querySelector('#pantalla-2').style.display = 'block';
@@ -21,14 +22,14 @@ function cargarDatos(usuario){
    Datos.addFecha(usuario);
 }
 
-function redirigirTarjetas(){
+function redirigirTarjetas(usuario){
    document.querySelector('#btn-tarjetas').removeEventListener('click', redirigirTarjetas);
    document.querySelector('#pantalla-2').style.display = 'none';
-   //TODO redirigir a la ventana tarjetas
+   iniciarTarjetas(usuario);
 }
 
 export function iniciarInicio(usuario){
    mostrarInicio();
    cargarDatos(usuario);
-   document.querySelector('#btn-tarjetas').addEventListener('click', redirigirTarjetas);
+   document.querySelector('#btn-tarjetas').addEventListener('click', () =>{ redirigirTarjetas(usuario); });
 }
