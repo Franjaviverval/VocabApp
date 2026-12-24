@@ -4,6 +4,6 @@ function mostrarTarjetas(){
    document.querySelector('#pantalla-3').style.display = 'block';
 }
 
-export function iniciarTarjetas(usuario){
+export function iniciarTarjetas(){
    mostrarTarjetas();
 }

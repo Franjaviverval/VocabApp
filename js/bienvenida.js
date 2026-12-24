@@ -1,5 +1,6 @@
 "use strict"
 import { iniciarInicio } from "./inicio.js";
+import { Usuario } from "./Datos.js";
 
 let temporizador;
 
@@ -62,7 +63,8 @@ function validarFormulario() {
     if (expresion1.test(entrada) && expresion2.test(entrada)) {
         document.querySelector('#acceso-error').style.display = 'none';
        ocultarBienvenida();
-       iniciarInicio(entrada.toLowerCase());
+       Usuario.cargarUsuario(entrada.toLowerCase());
+       iniciarInicio();
     }
     else {
         document.querySelector('#acceso-error').style.display = 'block';
