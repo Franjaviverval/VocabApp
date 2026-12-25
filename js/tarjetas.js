@@ -129,6 +129,8 @@ function mostrarTarjetas() {
       teclasCategoria(e);
    });
 
+   inputDificultad.addEventListener('input', validarFormulario);
+
    document.querySelector('#btn-atras').addEventListener('click', redirigirInicio);
 }
 
@@ -139,6 +141,7 @@ function redirigirInicio() {
    inputPalabra.removeEventListener('input', validarFormulario);
    inputTraduccion.removeEventListener('input', validarFormulario);
    inputCategoria.removeEventListener('change', validarFormulario);
+   inputDificultad.removeEventListener('input', validarFormulario);
    document.querySelector('#btn-atras').removeEventListener('click', redirigirInicio);
 
    tarjetasGuardadas.textContent = 0;
