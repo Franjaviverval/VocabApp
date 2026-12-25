@@ -7,14 +7,15 @@ import {formatearFecha} from "./utilidades.js";
 export class Usuario {
    //Privado
    static usuarioActual = null;
+   static usuarios = {};
 
-   static #obtenerDatos(usuario) {
+   static #obtenerDatos() {
       try {
-         const datos = getCookie(usuario);
-         return datos ? JSON.parse(datos) : null;           //Si hay datos los devolvemos convertidos en JSON, si no null
+         const datos = getCookie("usuarios");
+         return datos ? JSON.parse(datos) : {};           //Si hay datos los devolvemos convertidos en JSON, si no {}
       }
       catch (error) {
-         return null;                                       //Si fallara algo en la obtencion tambien devolvemos null
+         return {};                                       //Si fallara algo en la obtencion tambien devolvemos {}
       }
    }
 
@@ -22,26 +23,26 @@ export class Usuario {
       this.usuarioActual = {                                //Trabajaremos con el formato JSON para leerlo y modificarlo facilmente
          nombre: usuario,
          ultimaSesion: "",
-         palabras: 1
       };
 
+      this.usuarios[usuario] = this.usuarioActual;
       this.#guardar();
    }
 
    static #guardar() {
       if (!this.usuarioActual) return; //Por si le dieramos a guardar sin tener un usuario cargado
 
-      setCookie(this.usuarioActual.nombre, JSON.stringify(this.usuarioActual), 90);        //Convertimos nuestro JSON a string para guardarlo en la cookie
+      setCookie("usuarios", JSON.stringify(this.usuarios), 90);        //Convertimos nuestro JSON a string para guardarlo en la cookie
    }
 
    //publico
    static cargarUsuario(usuario){
-      const datos = this.#obtenerDatos(usuario);
+      this.usuarios = this.#obtenerDatos();
 
-      if (datos) 
-         this.usuarioActual = datos;
-       else 
-         this.#crearUsuario(usuario);      
+      if (this.usuarios[usuario])
+         this.usuarioActual = this.usuarios[usuario];
+      else
+         this.#crearUsuario(usuario);   
    }   
 
    static getNombre(){
@@ -52,12 +53,12 @@ export class Usuario {
    static setFecha() {    
       if (!this.usuarioActual) return;
       
-      this.usuarioActual.ultimaSesion = new Date();            //Le ponemos la fecha actual
+      this.usuarioActual.ultimaSesion = Date.now();            //Le ponemos la fecha actual
       this.#guardar();
    }
 
    static getFecha() {        
-      if(this.usuarioActual.ultimaSesion === '')      
+      if(!this.usuarioActual || this.usuarioActual.ultimaSesion === '')      
          return 'Es tu primera visita'; //Si no existe fecha registrada devolvemos "que es la primera visita"
       else{
           //pasamos un Date a formatear para que pueda usar los metodos de getHours getMinutes...
