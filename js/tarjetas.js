@@ -13,11 +13,11 @@ const btnAtras = document.querySelector('#btn-atras');
 const tarjetasGuardadas = document.querySelector('#tarjetas-guardadas');
 let guardadosPendientes = 0;
 
-async function cargarListado(retraso = false) {  
+async function cargarListado(retraso = false) {
    document.querySelector('.tarjetas tbody').textContent = '';
    if (retraso)
       await esperar(4000); //Espermos 4sg y despues proseguimos ejecutando el resto de la funcion
-   Tarjetas.cargarTarjetas();   
+   Tarjetas.cargarTarjetas();
    for (let i = 0; i < Tarjetas.getNumeroTarjetas(); i++) {
       const tarjeta = Tarjetas.getTarjeta(i);
 
@@ -96,9 +96,20 @@ function validarFormulario() {
 }
 
 function teclasCategoria(e) {
-   e.preventDefault();
-   if (e.key == '1' || e.key == '2' || e.key == '3' || e.key == '4' || e.key == '5')
-      inputDificultad.value = e.key;
+   if (e.key === 'Enter') { //Si la tecla es Enter validamos el formulario y si se activa el boton guardar lo clicamos
+      e.preventDefault();
+      validarFormulario();
+
+      if (!btnGuardar.disabled)
+         btnGuardar.click();
+   }
+   else if (e.key !== 'Tab') {  //Si no, fuera tab validamos si no, consultamos si es un digito del 1 al 5 y de serlo le añadimos ese valor al value
+      e.preventDefault();
+
+      if (['1', '2', '3', '4', '5'].includes(e.key))
+         inputDificultad.value = e.key;
+   }
+
    validarFormulario();
 }
 
