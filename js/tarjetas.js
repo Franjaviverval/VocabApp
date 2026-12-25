@@ -104,6 +104,9 @@ function teclasCategoria(e) {
 
 function mostrarTarjetas() {
    document.querySelector('#pantalla-3').style.display = 'block';
+   document.querySelector('#form-tarjetas').reset();
+   validarFormulario();
+
    cargarListado(true);
 
    btnGuardar.addEventListener('click', guardarPalabra);

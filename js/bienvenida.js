@@ -44,9 +44,11 @@ function cargarAcceso() {
     document.removeEventListener('keydown', teclasPulsadas);
 
     mostrarAcceso();
-    document.querySelector('#acceso-usuario').addEventListener('blur', validarFormulario);
-    document.querySelector('#acceso-usuario').addEventListener('keydown', (e) => {
-        document.querySelector('#acceso-error').style.display = 'none';
+    const accesoUsuario = document.querySelector('#acceso-usuario');
+    accesoUsuario.addEventListener('blur', validarFormulario);             //Validar cuando se pierde el foco
+    accesoUsuario.addEventListener('input', verificaEscrito);             //Ocultar el error si lo escrito cumple la condicion
+
+    accesoUsuario.addEventListener('keydown', (e) => {                    //Manejar el ENTER        
         if (e.key === 'Enter') {
             e.preventDefault();
             document.querySelector('#acceso-usuario').blur();
@@ -55,12 +57,22 @@ function cargarAcceso() {
 }
 
 //Formulario
-function validarFormulario() {
-    const expresion1 = /^[a-zA-Z][a-zA-Z0-9._]{4,14}$/; //Tipo de caracter, incia en letra y longitud
-    const expresion2 = /\d/;                           //Que tenga que existir algún dígito
 
+function esValido(nombre) {
+    const formato = /^[a-zA-Z][a-zA-Z0-9._]{4,14}$/; // empieza por letra, 5-15 caracteres
+    const tieneDigito = /\d/;
+    return formato.test(nombre) && tieneDigito.test(nombre);
+}
+
+function verificaEscrito(e) {
+    if (esValido(e.target.value))
+        document.querySelector('#acceso-error').style.display = 'none';
+}
+
+function validarFormulario() {  
     const entrada = document.querySelector('#acceso-usuario').value;
-    if (expresion1.test(entrada) && expresion2.test(entrada)) {
+
+    if (esValido(entrada)) {
         document.querySelector('#acceso-error').style.display = 'none';
        ocultarBienvenida();
        Usuario.cargarUsuario(entrada.toLowerCase());

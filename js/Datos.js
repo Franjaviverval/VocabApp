@@ -71,7 +71,7 @@ export class Usuario {
 export class Tarjetas{
    static tarjetas = [];
    static usuarioActual = "";
-   static limite = 25;
+   static limite = 20;
 
    static #obtenerDatos(indice) {
       try {
