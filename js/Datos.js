@@ -67,3 +67,79 @@ export class Usuario {
       }      
    }
 }
+
+export class Tarjetas{
+   static tarjetas = [];
+   static usuarioActual = "";
+   static limite = 25;
+
+   static #obtenerDatos(indice) {
+      try {
+         const datos = getCookie(`${this.usuarioActual}#${indice}`);
+         return datos ? JSON.parse(datos) : null;
+      }
+      catch (error) {
+         return null;
+      }
+   }
+
+   static #guardar() {
+      const necesarias = Math.ceil(this.tarjetas.length / this.limite); //Calculamos cuantas cookies necesitamos para guardar nuestras tarjetas
+
+      for (let i = 0; i < necesarias; i++) {
+         const inicio = i * this.limite;
+         const grupo = this.tarjetas.slice(inicio, inicio + this.limite); //Pillamos las siguientes 30 tarjetas
+
+         setCookie(`${this.usuarioActual}#${i}`, JSON.stringify(grupo), 90);
+      }
+
+      /*Eliminamos las sobrantes. Si en algun momento borramos palabras, sobraran cookies
+        Si se me ocurre meterme en ese lio ya lo tengo preparado*/
+      setCookie(`${this.usuarioActual}#${necesarias}`, "", -90); 
+   }
+
+   //Publico
+   static cargarTarjetas() {
+      this.usuarioActual = Usuario.getNombre();
+      this.tarjetas = [];
+
+      let indice = 0;
+      let datos;
+
+      //leeremos todas las cookies con el formato usuario#indice 
+      while ((datos = this.#obtenerDatos(indice)) !== null) { //mientras obtengamos una cookie añadimos sus palabras a datos
+         this.tarjetas.push(...datos);
+         indice++;
+      }
+   }
+
+   static crearTarjeta(palabra, traduccion, tipo, dificultad) {
+      const tarjeta = {
+         palabra,
+         traduccion,
+         tipo,
+         dificultad,
+      };
+
+      if(this.getIndex(palabra) >= 0)
+         return false;
+
+      this.tarjetas.push(tarjeta);
+      this.#guardar();
+      
+      return true;
+   }
+
+   static getTarjeta(indice) {
+      return this.tarjetas[indice] || null;
+   }
+
+   static getNumeroTarjetas() {
+      return this.tarjetas.length;
+   }
+
+   static getIndex(palabra) {
+      return this.tarjetas.findIndex(tarjeta => tarjeta.palabra === palabra);
+   }
+}
+

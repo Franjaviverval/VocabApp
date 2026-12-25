@@ -23,5 +23,5 @@ function redirigirTarjetas(){
 export function iniciarInicio(){
    mostrarInicio();   
    cargarDatos();
-   document.querySelector('#btn-tarjetas').addEventListener('click', () =>{ redirigirTarjetas(); });
+   document.querySelector('#btn-tarjetas').addEventListener('click',  redirigirTarjetas);
 }

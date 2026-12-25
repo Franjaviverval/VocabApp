@@ -22,3 +22,9 @@ export function formatearFecha(fecha) {
       hora: `${horas}:${minutos}:${segundos}`
    };
 }
+
+export function esperar(ms) {
+   return new Promise(
+      (resolve) => setTimeout(resolve, ms)
+   );
+}

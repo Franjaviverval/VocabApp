@@ -48,7 +48,7 @@
         </header>
             <section class="pantalla__contenido pantalla__contenido--completa" id="tarjetas">
                 <article class="form-contenedor">
-                    <form class="form form--tabla">
+                    <form class="form form--tabla" id="form-tarjetas">
                         <label for="tarjetas-palabra" class="form__label">Palabra</label>
                         <input type="text" name="palabra" id="tarjetas-palabra" class="form__input" placeholder="house">
                         <label for="tarjetas-traduccion" class="form__label">Traducción</label>
@@ -64,13 +64,13 @@
                         <label for="tarjetas-dificultad" class="form__label">Dificultad</label>
                         <input type="text" name="dificultad" id="tarjetas-dificultad" class="form__input" placeholder="3">
                         <nav class="form__nav nav-horizontal">
-                            <button type="button" class="boton">Atrás</button>
-                            <button type="button" class="boton">Guardar</button>
+                            <button type="button" class="boton" id="btn-atras">Atrás</button>
+                            <button type="button" class="boton" id="btn-guardar" disabled>Guardar</button>
                         </nav>
                     </form>
                 </article>
                 <article class="tabla-contenedor">
-                    <table class="table">
+                    <table class="table tarjetas">
                         <thead>
                             <tr>
                                 <th>Palabra</th>
@@ -85,6 +85,7 @@
                         </tbody>
                     </table>
                     <p class="negrita pantalla__texto">Tarjetas guardadas: <span id="tarjetas-guardadas">0</span></p>
+                    <p class="negrita pantalla__texto error" id="msg-cargando">Cargando tarjetas...</p>
                 </article>
             </section>
     </article>

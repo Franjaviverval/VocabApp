@@ -1,9 +1,139 @@
 "use strict"
 
-function mostrarTarjetas(){
-   document.querySelector('#pantalla-3').style.display = 'block';
+import { Tarjetas } from "./Datos.js";
+import { esperar } from "./utilidades.js";
+import { iniciarInicio } from "./inicio.js";
+
+const inputPalabra = document.querySelector('#tarjetas-palabra');
+const inputTraduccion = document.querySelector('#tarjetas-traduccion');
+const inputCategoria = document.querySelector('#tarjetas-categoria');
+const inputDificultad = document.querySelector('#tarjetas-dificultad');
+const btnGuardar = document.querySelector('#btn-guardar');
+const btnAtras = document.querySelector('#btn-atras');
+const tarjetasGuardadas = document.querySelector('#tarjetas-guardadas');
+let guardadosPendientes = 0;
+
+async function cargarListado(retraso = false) {  
+   document.querySelector('.tarjetas tbody').textContent = '';
+   if (retraso)
+      await esperar(4000); //Espermos 4sg y despues proseguimos ejecutando el resto de la funcion
+   Tarjetas.cargarTarjetas();   
+   for (let i = 0; i < Tarjetas.getNumeroTarjetas(); i++) {
+      const tarjeta = Tarjetas.getTarjeta(i);
+
+      const valores = [
+         tarjeta.palabra,
+         tarjeta.traduccion,
+         tarjeta.tipo,
+         tarjeta.dificultad,
+         'OK'
+      ];
+      escribirFila(valores);
+   }
+
+   tarjetasGuardadas.textContent = Tarjetas.getNumeroTarjetas();
+   document.querySelector('#msg-cargando').style.display = 'none';
 }
 
-export function iniciarTarjetas(){
+function escribirFila(valores) {
+   const fila = document.createElement('TR');
+
+   for (let valor of valores) {
+      const dato = document.createElement('TD');
+      dato.textContent = valor;
+      fila.append(dato);
+   }
+   document.querySelector('.tarjetas tbody').append(fila);
+
+   return document.querySelector('.tarjetas tbody').children.length; //devolvemos la ultima fila escrita para tenerlo de referencia
+}
+
+async function guardarPalabra() {
+   guardadosPendientes++;
+   btnAtras.disabled = true;
+
+   const palabra = inputPalabra.value.trim().toLowerCase();
+   const estado = Tarjetas.getIndex(palabra);
+   const valores = [
+      palabra,
+      inputTraduccion.value.trim().toLowerCase(),
+      inputCategoria.value,
+      inputDificultad.value,
+      'Guardando...'
+   ];
+   const fila = escribirFila(valores);
+
+   document.querySelector('#form-tarjetas').reset(); //reseteamos el formulario
+   inputPalabra.select();                            //Seleccionamos este input como indica el ejercicio
+   validarFormulario();
+
+   await esperar(4000) //Esperamos los 4sg
+   const estadoPalabra = document.querySelector(`.tarjetas tbody tr:nth-child(${fila}) td:nth-child(5)`); //estado de la fila escrita
+
+   if (estado < 0 && Tarjetas.crearTarjeta(palabra, valores[1], valores[2], valores[3])) {
+      estadoPalabra.textContent = 'OK'; //Si la palabra no existia y se ha podido guardar correctamente pones OK
+      tarjetasGuardadas.textContent = Tarjetas.getNumeroTarjetas();
+   }
+   else {
+      estadoPalabra.textContent = 'ERROR';    //Si la palabra ya existia o no se ha podido guardar, indicamos el error
+      estadoPalabra.classList.add('error');   //Error ira con la clase error para que se le aplica el estilo, en este caso el color rojo
+   }
+   guardadosPendientes--;
+   if (guardadosPendientes < 1)
+      btnAtras.disabled = false;
+}
+
+function validarFormulario() {
+   if (
+      inputPalabra.value.trim() !== '' &&
+      inputTraduccion.value.trim() !== '' &&
+      inputCategoria.value !== '' &&
+      inputDificultad.value !== ''
+   )
+      btnGuardar.disabled = false;
+   else
+      btnGuardar.disabled = true;
+}
+
+function teclasCategoria(e) {
+   e.preventDefault();
+   if (e.key == '1' || e.key == '2' || e.key == '3' || e.key == '4' || e.key == '5')
+      inputDificultad.value = e.key;
+   validarFormulario();
+}
+
+function mostrarTarjetas() {
+   document.querySelector('#pantalla-3').style.display = 'block';
+   cargarListado(true);
+
+   btnGuardar.addEventListener('click', guardarPalabra);
+   inputPalabra.addEventListener('input', validarFormulario);
+   inputTraduccion.addEventListener('input', validarFormulario);
+   inputCategoria.addEventListener('change', validarFormulario);
+
+   inputDificultad.addEventListener('keydown', function (e) {
+      teclasCategoria(e);
+   });
+
+   document.querySelector('#btn-atras').addEventListener('click', redirigirInicio);
+}
+
+function redirigirInicio() {
+   //Dejamos la ventana lista para la siguiente entrada
+   document.querySelector('#pantalla-3').style.display = 'none';
+   btnGuardar.removeEventListener('click', guardarPalabra);
+   inputPalabra.removeEventListener('input', validarFormulario);
+   inputTraduccion.removeEventListener('input', validarFormulario);
+   inputCategoria.removeEventListener('change', validarFormulario);
+   document.querySelector('#btn-atras').removeEventListener('click', redirigirInicio);
+
+   tarjetasGuardadas.textContent = 0;
+   document.querySelector('#msg-cargando').style.display = 'block';
+   document.querySelector('.tarjetas tbody').textContent = ''; //Limpiamos datos anteriores
+
+   iniciarInicio();
+}
+
+export function iniciarTarjetas() {
    mostrarTarjetas();
 }
