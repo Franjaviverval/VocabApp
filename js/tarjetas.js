@@ -14,10 +14,10 @@ const tarjetasGuardadas = document.querySelector('#tarjetas-guardadas');
 let guardadosPendientes = 0;
 
 async function cargarListado(retraso = false) {
-   document.querySelector('.tarjetas tbody').textContent = '';
    if (retraso)
       await esperar(4000); //Espermos 4sg y despues proseguimos ejecutando el resto de la funcion
    Tarjetas.cargarTarjetas();
+   document.querySelector('.tarjetas tbody').textContent = ''; //Evita que se cargue multiples veces
    for (let i = 0; i < Tarjetas.getNumeroTarjetas(); i++) {
       const tarjeta = Tarjetas.getTarjeta(i);
 
@@ -113,7 +113,7 @@ const validarTeclas = function teclasCategoria(e) {
    validarFormulario();
 }
 
-function mostrarTarjetas() {
+function mostrarTarjetas() {   
    document.querySelector('#pantalla-3').style.display = 'block';
    document.querySelector('#form-tarjetas').reset();
    validarFormulario();
