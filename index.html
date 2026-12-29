@@ -37,6 +37,7 @@
             <div>
                 <p class="pantalla__grande">Hola <span class="nombre-usuario"></span></p>
                 <p class="pantalla__texto fecha"></p>
+                <p class="pantalla__texto resumen"></p>
             </div>
             <nav class="nav-horizontal">
                 <button type="button" class="boton" id="btn-tarjetas">Tarjetas</button>
@@ -106,37 +107,38 @@
                     <form class="form--tabla">
                         <label for="repaso-selector" class="form__input negrita">Tarjetas disponibles</label>
                         <select name="repaso-selector" id="repaso-selector" class="form__input">
-                            <option value="" class="form__option">Todas</option>
+                            <option value="Todas" class="form__option">Todas</option>
                             <option value="Sustantivo" class="form__option">Sustantivo</option>
                             <option value="Verbo" class="form__option">Verbo</option>
                             <option value="Adjetivo" class="form__option">Adjetivo</option>
                             <option value="Expresión" class="form__option">Expresión</option>
                         </select>
                     </form>
-                    <ul class="tarjetas__lista">
-                        <li class="tarjetas__elemento pantalla__texto" value="0">House</li>
-                        <li class="tarjetas__elemento pantalla__texto" value="1">Dog</li>
+                    <ul class="tarjetas__lista" id="repaso-disponibles__lista">
                     </ul>
                 </article>
 
-                <article class="intercambiar">                    
-                    <img src="assets/icons/swap.svg" alt="decrementar">                    
+                <article class="intercambiar">
+                    <img src="assets/icons/swap.svg" alt="decrementar">
                 </article>
 
                 <article class="tarjetas" id="repaso-escogidas">
                     <p class="pantalla__texto negrita">Sesión de repaso ordenable</p>
-                    <ul class="tarjetas__lista">
-                        <li class="tarjetas__elemento pantalla__texto" value="2">Cat</li>
-                        <li class="tarjetas__elemento pantalla__texto" value="3">Car</li>
+                    <ul class="tarjetas__lista" id="repaso-escogidas__lista">
                     </ul>
                 </article>
-
             </article>
+
+            <article class="repaso-cargando">
+                <p class="pantalla__grande negrita error">Cargando</p>
+            </article>
+
             <article class="form-contenedor">
                 <form class="form--repaso" id="form-repaso">
                     <div>
                         <label class="form__label">Tiempo por tarjeta (segundos)</label>
-                        <input type="text" name="repaso-segundos" id="repaso-segundos" class="form__input" disabled>
+                        <input type="text" name="repaso-segundos" id="repaso-segundos" class="form__input" value="20"
+                            disabled>
                         <article class="subir-bajar">
                             <button type="button" class="button--icono" id="btn-subir-tiempo">
                                 <img src="assets/icons/upKey.svg" alt="incrementar">

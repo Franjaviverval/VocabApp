@@ -15,6 +15,7 @@ ya he perdido un dia reorganizando esto, me aconsejo: NO TOCAR MAS!! hasta acaba
     --color-negrita: #242424;
     --color-error: #940D36;
     --color-sombreado: #E3ECF3;
+    --color-posicion: #2F885B;
 
     --borde-fino: 1px solid var(--color-negrita);
 
@@ -63,6 +64,10 @@ ya he perdido un dia reorganizando esto, me aconsejo: NO TOCAR MAS!! hasta acaba
     justify-content: space-around;
     align-items: flex-start;
     margin: 30px 0;
+}
+
+.oculto {
+    display: none;
 }
 
 /*  Texto */
@@ -147,7 +152,7 @@ th {
     justify-content: space-around;
     align-items: flex-start;
     width: 90dvw;
-    margin-bottom: 30px;
+    padding: 30px 0;
 
     .intercambiar {
         align-self: center;
@@ -159,6 +164,7 @@ th {
         gap: 20px;
         padding: 30px;
         border: var(--borde-fino);
+        height: 50dvh;
     }
 
     .form--tabla {
@@ -170,19 +176,25 @@ th {
         flex-direction: column;
         gap: 10px;
         list-style: none;
+        overflow-y: auto;
     }
 
     .tarjetas__elemento {
         padding: 5px;
         border: 1px dashed var(--color-negrita);
     }
+
+    .tarjetas__elemento--seleccionado {
+        border-top: 2px solid var(--color-posicion);
+    }
 }
 
 /* formulario pantalla 4*/
 #form-repaso {
     flex-direction: column;
+    padding-bottom: 30px;
 
-    & > div {
+    &>div {
         display: flex;
     }
 
@@ -255,7 +267,8 @@ Si me sobra tiempo puedo revisar esta parte pero no es ra.
     /* Pantalla 3 */
     .form-contenedor,
     .tabla-contenedor {
-        width: calc(100% - 20px); /* Creo que con esto dejo el tamaño bien ajustado. si lo uso en otra pantalla hay que comprobarlo */
+        width: calc(100% - 20px);
+        /* Creo que con esto dejo el tamaño bien ajustado. si lo uso en otra pantalla hay que comprobarlo */
         max-width: none;
     }
 
@@ -296,7 +309,14 @@ Si me sobra tiempo puedo revisar esta parte pero no es ra.
         }
 
         .intercambiar img {
-            transform: rotate(90deg); /* Mucho mejor que añadir una imagen dada la vuelta y modificar el codigo */
+            transform: rotate(90deg);
+            /* Mucho mejor que añadir una imagen dada la vuelta y modificar el codigo */
+            width: 50%;
+            height: 50%;
+        }
+
+        .tarjetas__lista {
+            max-height: 25dvh;
         }
 
         .tarjetas__elemento {
@@ -305,7 +325,7 @@ Si me sobra tiempo puedo revisar esta parte pero no es ra.
     }
 
     #form-repaso {
-        & > div {
+        &>div {
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
