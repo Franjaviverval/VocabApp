@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="css/estilos.css">
     <script type="module" src="js/main.js"></script>
 </head>
+
 <body>
     <article class="pantalla" id="pantalla-1">
         <header class="header">
@@ -22,7 +24,8 @@
                 <label for="acceso-usuario" class="form__label">Usuario</label>
                 <input type="text" class="form__input" name="usuario" id="acceso-usuario" placeholder="usuario1">
             </form>
-            <p class="pantalla__pequenyo error" id="acceso-error">El usuario no tiene un formato válido (5-15 caracteres, empieza por letra, al menos un dígito)</p>
+            <p class="pantalla__pequenyo error" id="acceso-error">El usuario no tiene un formato válido (5-15
+                caracteres, empieza por letra, al menos un dígito)</p>
         </section>
     </article>
 
@@ -32,12 +35,13 @@
         </header>
         <section class="pantalla__contenido" id="inicio">
             <div>
-            <p class="pantalla__grande">Hola <span class="nombre-usuario"></span></p>
-            <p class="pantalla__texto fecha"></p>
+                <p class="pantalla__grande">Hola <span class="nombre-usuario"></span></p>
+                <p class="pantalla__texto fecha"></p>
+                <p class="pantalla__texto resumen"></p>
             </div>
             <nav class="nav-horizontal">
                 <button type="button" class="boton" id="btn-tarjetas">Tarjetas</button>
-                <!--<button type="button" class="boton" id="btn-repaso" disabled>Sesión de repaso</button>-->
+                <button type="button" class="boton" id="btn-repaso">Sesión de repaso</button>
             </nav>
         </section>
     </article>
@@ -46,49 +50,113 @@
         <header class="header">
             <h2 class="header__texto">Pantalla 3 · Tarjetas</h2>
         </header>
-            <section class="pantalla__contenido pantalla__contenido--completa" id="tarjetas">
-                <article class="form-contenedor">
-                    <form class="form form--tabla" id="form-tarjetas">
-                        <label for="tarjetas-palabra" class="form__label">Palabra</label>
-                        <input type="text" name="palabra" id="tarjetas-palabra" class="form__input" maxlength="25" placeholder="house">
-                        <label for="tarjetas-traduccion" class="form__label">Traducción</label>
-                        <input type="text" name="traduccion" id="tarjetas-traduccion" class="form__input" maxlength="25" placeholder="casa">
-                        <label for="tarjetas-categoria" class="form__label">Categoría</label>
-                        <select name="categoria" id="tarjetas-categoria" class="form__select form__input">
-                            <option value="" class="form__option">-- Elige una categoría --</option>
+        <section class="pantalla__contenido pantalla__contenido--completa" id="tarjetas">
+            <article class="form-contenedor">
+                <form class="form form--tabla" id="form-tarjetas">
+                    <label for="tarjetas-palabra" class="form__label">Palabra</label>
+                    <input type="text" name="palabra" id="tarjetas-palabra" class="form__input" maxlength="25"
+                        placeholder="house">
+                    <label for="tarjetas-traduccion" class="form__label">Traducción</label>
+                    <input type="text" name="traduccion" id="tarjetas-traduccion" class="form__input" maxlength="25"
+                        placeholder="casa">
+                    <label for="tarjetas-categoria" class="form__label">Categoría</label>
+                    <select name="categoria" id="tarjetas-categoria" class="form__select form__input">
+                        <option value="" class="form__option">-- Elige una categoría --</option>
+                        <option value="Sustantivo" class="form__option">Sustantivo</option>
+                        <option value="Verbo" class="form__option">Verbo</option>
+                        <option value="Adjetivo" class="form__option">Adjetivo</option>
+                        <option value="Expresión" class="form__option">Expresión</option>
+                    </select>
+                    <label for="tarjetas-dificultad" class="form__label">Dificultad</label>
+                    <input type="text" name="dificultad" id="tarjetas-dificultad" class="form__input" placeholder="3">
+                    <nav class="form__nav nav-horizontal">
+                        <button type="button" class="boton" id="btn-atras">Atrás</button>
+                        <button type="button" class="boton" id="btn-guardar" disabled>Guardar</button>
+                    </nav>
+                </form>
+            </article>
+            <article class="tabla-contenedor">
+                <table class="table tarjetas">
+                    <thead>
+                        <tr>
+                            <th>Palabra</th>
+                            <th>Traducción</th>
+                            <th>Categoría</th>
+                            <th>Dif.</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                    </tbody>
+                </table>
+                <p class="negrita pantalla__texto">Tarjetas guardadas: <span id="tarjetas-guardadas">0</span></p>
+                <p class="negrita pantalla__texto error" id="msg-cargando">Cargando tarjetas...</p>
+            </article>
+        </section>
+    </article>
+
+    <article class="pantalla" id="pantalla-4">
+        <header class="header">
+            <h2 class="header__texto">Pantalla 4 · Preparar sesión de repaso</h2>
+        </header>
+        <section class="pantalla__contenido" id="repaso">
+            <article class="selector">
+
+                <article class="tarjetas" id="repaso-disponibles">
+                    <form class="form--tabla">
+                        <label for="repaso-selector" class="form__input negrita">Tarjetas disponibles</label>
+                        <select name="repaso-selector" id="repaso-selector" class="form__input">
+                            <option value="Todas" class="form__option">Todas</option>
                             <option value="Sustantivo" class="form__option">Sustantivo</option>
                             <option value="Verbo" class="form__option">Verbo</option>
                             <option value="Adjetivo" class="form__option">Adjetivo</option>
                             <option value="Expresión" class="form__option">Expresión</option>
                         </select>
-                        <label for="tarjetas-dificultad" class="form__label">Dificultad</label>
-                        <input type="text" name="dificultad" id="tarjetas-dificultad" class="form__input" placeholder="3">
-                        <nav class="form__nav nav-horizontal">
-                            <button type="button" class="boton" id="btn-atras">Atrás</button>
-                            <button type="button" class="boton" id="btn-guardar" disabled>Guardar</button>
-                        </nav>
                     </form>
+                    <ul class="tarjetas__lista" id="repaso-disponibles__lista">
+                    </ul>
                 </article>
-                <article class="tabla-contenedor">
-                    <table class="table tarjetas">
-                        <thead>
-                            <tr>
-                                <th>Palabra</th>
-                                <th>Traducción</th>
-                                <th>Categoría</th>
-                                <th>Dif.</th>
-                                <th>Estado</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            
-                        </tbody>
-                    </table>
-                    <p class="negrita pantalla__texto">Tarjetas guardadas: <span id="tarjetas-guardadas">0</span></p>
-                    <p class="negrita pantalla__texto error" id="msg-cargando">Cargando tarjetas...</p>
+
+                <article class="intercambiar">
+                    <img src="assets/icons/swap.svg" alt="decrementar">
                 </article>
-            </section>
+
+                <article class="tarjetas" id="repaso-escogidas">
+                    <p class="pantalla__texto negrita">Sesión de repaso ordenable</p>
+                    <ul class="tarjetas__lista" id="repaso-escogidas__lista">
+                    </ul>
+                </article>
+            </article>
+
+            <article class="repaso-cargando">
+                <p class="pantalla__grande negrita error">Cargando</p>
+            </article>
+
+            <article class="form-contenedor">
+                <form class="form--repaso" id="form-repaso">
+                    <div>
+                        <label class="form__label">Tiempo por tarjeta (segundos)</label>
+                        <input type="text" name="repaso-segundos" id="repaso-segundos" class="form__input" value="20"
+                            disabled>
+                        <article class="subir-bajar">
+                            <button type="button" class="button--icono" id="btn-subir-tiempo">
+                                <img src="assets/icons/upKey.svg" alt="incrementar">
+                            </button>
+                            <button type="button" class="button--icono" id="btn-bajar-tiempo">
+                                <img src="assets/icons/downKey.svg" alt="decrementar">
+                            </button>
+                        </article>
+                    </div>
+                    <nav class="nav-horizontal">
+                        <button type="button" class="boton" id="btn-volver">Volver</button>
+                        <button type="button" class="boton" id="btn-repasar">Empezar repaso</button>
+                    </nav>
+                </form>
+            </article>
+        </section>
     </article>
 
 </body>
+
 </html>
