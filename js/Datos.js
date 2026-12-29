@@ -2,7 +2,7 @@
 
 import { setCookie } from "./cookies.js";
 import { getCookie } from "./cookies.js";
-import {formatearFecha} from "./utilidades.js";
+import { formatearFecha } from "./utilidades.js";
 
 export class Usuario {
    //Privado

@@ -2,7 +2,7 @@
 
 import { Usuario } from "./Datos.js";
 import { iniciarTarjetas } from "./tarjetas.js";
-import {iniciarPrepararSesion} from "./preparar-sesion.js";
+import { iniciarPrepararSesion } from "./preparar-sesion.js";
 
 function mostrarInicio(){
    document.querySelector('#pantalla-2').style.display = 'block';
@@ -17,7 +17,7 @@ function cargarDatos(){
 
 function limpiar(){
    document.querySelector('#btn-tarjetas').removeEventListener('click', redirigirTarjetas);
-   document.querySelector('#btn-repaso').addEventListener('click',  redirigirRepaso);
+   document.querySelector('#btn-repaso').removeEventListener('click',  redirigirRepaso);
    document.querySelector('#pantalla-2').style.display = 'none';
 }
 
