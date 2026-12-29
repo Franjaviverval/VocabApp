@@ -11,6 +11,15 @@ const inputDificultad = document.querySelector('#tarjetas-dificultad');
 const btnGuardar = document.querySelector('#btn-guardar');
 const btnAtras = document.querySelector('#btn-atras');
 const tarjetasGuardadas = document.querySelector('#tarjetas-guardadas');
+
+btnGuardar.addEventListener('click', guardarPalabra);
+btnAtras.addEventListener('click', redirigirInicio);
+inputPalabra.addEventListener('input', validarFormulario);
+inputTraduccion.addEventListener('input', validarFormulario);
+inputCategoria.addEventListener('change', validarFormulario);
+inputDificultad.addEventListener('keydown', validarTeclas);
+inputDificultad.addEventListener('input', validarFormulario);
+
 let guardadosPendientes = 0;
 
 async function cargarListado(retraso = false) {
@@ -95,7 +104,7 @@ function validarFormulario() {
       btnGuardar.disabled = true;
 }
 
-const validarTeclas = function teclasCategoria(e) {
+function validarTeclas(e) {
    if (e.key === 'Enter') { //Si la tecla es Enter validamos el formulario y si se activa el boton guardar lo clicamos
       e.preventDefault();
       validarFormulario();
@@ -113,38 +122,17 @@ const validarTeclas = function teclasCategoria(e) {
    validarFormulario();
 }
 
-function mostrarTarjetas() {   
+function mostrarTarjetas() {
    document.querySelector('#pantalla-3').style.display = 'block';
    document.querySelector('#form-tarjetas').reset();
    validarFormulario();
 
    cargarListado(true);
-
-   btnGuardar.addEventListener('click', guardarPalabra);
-   btnAtras.addEventListener('click', redirigirInicio);
-
-   inputPalabra.addEventListener('input', validarFormulario);
-   inputTraduccion.addEventListener('input', validarFormulario);
-   inputCategoria.addEventListener('change', validarFormulario);
-
-   inputDificultad.addEventListener('keydown', validarTeclas);
-   inputDificultad.addEventListener('input', validarFormulario);   
 }
 
 function redirigirInicio() {
    //Dejamos la ventana lista para la siguiente entrada
    document.querySelector('#pantalla-3').style.display = 'none';
-
-   btnGuardar.removeEventListener('click', guardarPalabra);
-   btnAtras.removeEventListener('click', redirigirInicio);
-
-   inputPalabra.removeEventListener('input', validarFormulario);
-   inputTraduccion.removeEventListener('input', validarFormulario);
-   inputCategoria.removeEventListener('change', validarFormulario);
-
-   inputDificultad.removeEventListener('keydown', validarTeclas);
-   inputDificultad.removeEventListener('input', validarFormulario);
-   
 
    tarjetasGuardadas.textContent = 0;
    document.querySelector('#msg-cargando').style.display = 'block';

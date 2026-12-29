@@ -8,6 +8,29 @@ import { iniciarInicio } from "./inicio.js";
 
 let palabras;
 
+document.querySelector('#repaso-selector').addEventListener('change', mostrarTarjetas); // Cambien las palabras mostradas segun el tipo seleccionado
+document.querySelector('#repaso-escogidas').addEventListener('dragover', permitirDrop);
+document.querySelector('#repaso-escogidas').addEventListener('drop', agregarAEscogido);
+document.querySelector('#repaso-disponibles').addEventListener('dragover', permitirDrop);
+document.querySelector('#repaso-disponibles').addEventListener('drop', agregarADisponible);
+
+document.querySelector('#btn-volver').addEventListener('click', redirigirInicio);
+document.querySelector('#btn-subir-tiempo').addEventListener('click', () => incrementarTiempo(5));
+document.querySelector('#btn-bajar-tiempo').addEventListener('click', () => incrementarTiempo(-5));
+document.querySelector('#btn-repasar').addEventListener('click', redirigirRepasar);
+
+
+function incrementarTiempo(tiempo) {
+   const segundos = document.querySelector('#repaso-segundos');
+   const tiempoActual = Number(segundos.value) + tiempo;
+
+   if (tiempoActual < 5)
+      segundos.value = 5;
+   else if (tiempoActual > 60)
+      segundos.value = 60;
+   Sesion.setTiempo(Number(segundos.value));
+}
+
 function agregarPalabra(tipo, indice) {
    palabras[tipo].push(indice);
 }
@@ -149,65 +172,22 @@ async function mostrarPreparacion() {
    document.querySelector('#pantalla-4').style.display = 'block';
    document.querySelector('.repaso-cargando').style.display = 'block';
    document.querySelector('#form-repaso').style.display = 'none';
+   document.querySelector('#repaso-selector').disabled = true; //Evita que se pueda modificar durante la carga
    await esperar(4000);
+   document.querySelector('#repaso-selector').disabled = false;
    document.querySelector('.repaso-cargando').style.display = 'none';
    document.querySelector('#form-repaso').style.display = 'flex';
    mostrarTarjetas();
    mostrarEscogidos();
-
-   document.querySelector('#repaso-selector').addEventListener('change', mostrarTarjetas); // Cambien las palabras mostradas segun el tipo seleccionado
-   document.querySelector('#repaso-escogidas').addEventListener('dragover', permitirDrop);
-   document.querySelector('#repaso-escogidas').addEventListener('drop', agregarAEscogido);
-   document.querySelector('#repaso-disponibles').addEventListener('dragover', permitirDrop);
-   document.querySelector('#repaso-disponibles').addEventListener('drop', agregarADisponible);
-
-   document.querySelector('#btn-volver').addEventListener('click', redirigirInicio);
-   document.querySelector('#btn-subir-tiempo').addEventListener('click', incrementarTiempo);
-   document.querySelector('#btn-bajar-tiempo').addEventListener('click', decrementarTiempo);
-   document.querySelector('#btn-repasar').addEventListener('click', redirigirRepasar);
-}
-
-function limpiar() {
-   document.querySelector('#pantalla-4').style.display = 'none';
-   document.querySelector('#repaso-selector').removeEventListener('change', mostrarTarjetas);
-   document.querySelector('#repaso-escogidas').removeEventListener('dragover', permitirDrop);
-   document.querySelector('#repaso-escogidas').removeEventListener('drop', agregarAEscogido);
-   document.querySelector('#repaso-disponibles').removeEventListener('dragover', permitirDrop);
-   document.querySelector('#repaso-disponibles').removeEventListener('drop', agregarADisponible);
-
-   document.querySelector('#btn-volver').removeEventListener('click', redirigirInicio);
-   document.querySelector('#btn-subir-tiempo').removeEventListener('click', incrementarTiempo);
-   document.querySelector('#btn-bajar-tiempo').removeEventListener('click', decrementarTiempo);
-   document.querySelector('#btn-repasar').removeEventListener('click', redirigirRepasar);
 }
 
 function redirigirInicio() {
-   limpiar();
+   document.querySelector('#pantalla-4').style.display = 'none';
    iniciarInicio();
 }
 
 function verificarRepaso() {
    document.querySelector('#btn-repasar').disabled = palabras.Escogido.length === 0;
-}
-
-const incrementarTiempo = () => {
-   const segundos = document.querySelector('#repaso-segundos');
-   const tiempoActual = Number(segundos.value);
-
-   if (tiempoActual < 60) {
-      segundos.value = tiempoActual + 5;
-      Sesion.setTiempo(Number(segundos.value));
-   }
-}
-
-const decrementarTiempo = () => {
-   const segundos = document.querySelector('#repaso-segundos');
-   const tiempoActual = Number(segundos.value);
-
-   if (tiempoActual > 5) {
-      segundos.value = tiempoActual - 5;
-      Sesion.setTiempo(Number(segundos.value));
-   }
 }
 
 function redirigirRepasar() {

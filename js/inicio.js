@@ -4,6 +4,9 @@ import { Usuario } from "./Datos.js";
 import { iniciarTarjetas } from "./tarjetas.js";
 import { iniciarPrepararSesion } from "./preparar-sesion.js";
 
+document.querySelector('#btn-tarjetas').addEventListener('click',  redirigirTarjetas);
+document.querySelector('#btn-repaso').addEventListener('click',  redirigirRepaso);
+
 function mostrarInicio(){
    document.querySelector('#pantalla-2').style.display = 'block';
 }
@@ -15,9 +18,7 @@ function cargarDatos(){
    Usuario.setFecha();
 }
 
-function limpiar(){
-   document.querySelector('#btn-tarjetas').removeEventListener('click', redirigirTarjetas);
-   document.querySelector('#btn-repaso').removeEventListener('click',  redirigirRepaso);
+function limpiar(){   
    document.querySelector('#pantalla-2').style.display = 'none';
 }
 
@@ -34,6 +35,5 @@ function redirigirRepaso(){
 export function iniciarInicio(){
    mostrarInicio();   
    cargarDatos();
-   document.querySelector('#btn-tarjetas').addEventListener('click',  redirigirTarjetas);
-   document.querySelector('#btn-repaso').addEventListener('click',  redirigirRepaso);
+   
 }

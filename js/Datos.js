@@ -3,6 +3,7 @@
 import { setCookie } from "./cookies.js";
 import { getCookie } from "./cookies.js";
 import { formatearFecha } from "./utilidades.js";
+import { esperar } from "./utilidades.js";
 
 export class Usuario {
    //Privado
@@ -167,7 +168,7 @@ export class Repaso {
 
          setCookie(`${this.usuarioActual}#re#${i}`, JSON.stringify(grupo), 90);
       }
-
+      await esperar(1); // Al menos tendra algo de asincronia como pide el ejercicio
       setCookie(`${this.usuarioActual}#re#${necesarias}`, "", -90); //Borrar las cookies sobrantes
    }
 
@@ -261,13 +262,13 @@ export class Sesion {
 
    static setTotal(total) {
       if (!this.sesion) return "";
-      this.sesion.aciertos = total;
+      this.sesion.total = total;
       this.#guardar();
    }
 
    static setTiempo(tiempo) {
       if (!this.sesion) return "";
-      this.sesion.aciertos = tiempo;
+      this.sesion.tiempo = tiempo;
       this.#guardar();
    }
 }
