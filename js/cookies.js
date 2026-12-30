@@ -3,7 +3,7 @@
 export function setCookie(cname, cvalue, exdays) {
    const d = new Date(); //fecha actual
    d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000)); //Indicamos que caduque a los exdays
-   let expires = "expires=" + d.toUTCString();
+   const expires = "expires=" + d.toUTCString();
 
    document.cookie = `${cname}=${encodeURIComponent(cvalue)};${expires};path=/`; //Establecmos la cookie
 }

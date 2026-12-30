@@ -7,7 +7,7 @@ import { iniciarInicio } from "./inicio.js";
 const datos = document.querySelector('#resultados__datos');
 const aciertos = document.querySelector('#resultado__aciertos');
 const total = document.querySelector('#resultado__total');
-const porcenaje = document.querySelector('#resultado__porcentaje');
+const porcentaje = document.querySelector('#resultado__porcentaje');
 let contadorAciertos;
 
 document.querySelector('#btn-resultado-inicio').addEventListener('click', redirigirInicio);
@@ -30,7 +30,7 @@ function crearFila(palabra, respuesta, solucion) {
    const valorResultado = document.createElement('TD');
    if (respuesta.trim() === '')
       valorResultado.textContent = 'Sin responder';
-   else if (respuesta == solucion) {
+   else if (respuesta.trim().toLowerCase() === solucion.trim().toLowerCase()) {
       valorResultado.textContent = 'Acierto';
       contadorAciertos++;
    }
@@ -51,7 +51,7 @@ function mostrarInformacion(tarjetas, respuestas) {
       datos.append(crearFila(palabra.palabra, respuestas[i], palabra.traduccion));
    }
    aciertos.textContent = contadorAciertos;
-   porcenaje.textContent = Math.round(100 * contadorAciertos / tarjetas.length);
+   porcentaje.textContent = Math.round(100 * contadorAciertos / tarjetas.length);
 
    Sesion.setTotal(tarjetas.length);
    Sesion.setAciertos(contadorAciertos);
@@ -66,6 +66,7 @@ function redirigirInicio() {
 
 export function iniciarResultados(tarjetas, respuestas) {
    document.querySelector('#pantalla-6').style.display = 'block';
+   document.querySelector('#btn-resultado-inicio').focus();   //Al entrar si se pulsa Enter volvemos al inicio
    Tarjetas.cargarTarjetas();
    Sesion.cargarSesion();
    mostrarInformacion(tarjetas, respuestas);

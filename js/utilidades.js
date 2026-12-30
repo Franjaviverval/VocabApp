@@ -7,8 +7,8 @@ export function ocultarPantallas() {
       pantalla.style.display = 'none';
 }
 
-//convierte la cadena devuelta por Date() en un objeto con los atributos fecha y hora en el formato que queremos
-export function formatearFecha(fecha) {                        
+//convierte el valor devuelto de  Date() en un objeto con los atributos fecha y hora en el formato que queremos
+export function formatearFecha(fecha) {
    const dia = String(fecha.getDate()).padStart(2, '0'); //tam minimo de 2 rellenos con o al inicio
    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
    const año = fecha.getFullYear();

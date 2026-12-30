@@ -140,7 +140,8 @@ function eliminarPalabra(indice) {
    const tipo = palabras.Escogido.indexOf(indice) > -1 ? 'Escogido' : Tarjetas.getTarjeta(indice).tipo;
    const posicion = palabras[tipo].indexOf(indice);
 
-   palabras[tipo].splice(posicion, 1);
+   if (posicion > -1) //No deberia existir este caso, pero en caso de error, que no se borre una tarjeta que no deba ser borrada
+      palabras[tipo].splice(posicion, 1);
 }
 
 async function mover(indice, tipo, destino = -1) {

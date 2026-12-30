@@ -96,7 +96,7 @@ async function guardarPalabra() {
    const fila = escribirFila(valores);
 
    document.querySelector('#form-tarjetas').reset(); //reseteamos el formulario
-   inputPalabra.select();                            //Seleccionamos este input como indica el ejercicio
+   inputPalabra.focus();                            //Seleccionamos este input como indica el ejercicio
    validarFormulario();
 
    await esperar(4000) //Esperamos los 4sg
@@ -130,6 +130,7 @@ function validarFormulario() {
 function mostrarTarjetas() {
    document.querySelector('#pantalla-3').style.display = 'block';
    document.querySelector('#form-tarjetas').reset();
+   inputPalabra.focus();
    validarFormulario();
 
    cargarListado(true);

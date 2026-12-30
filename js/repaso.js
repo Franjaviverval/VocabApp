@@ -41,7 +41,7 @@ function descontar() {
 
 function siguienteTarjeta() {
    clearInterval(tiempo);
-   respuestas[actual++] = respuesta.value.trim().toLowerCase();
+   respuestas[actual++] = respuesta.value;
    if (actual < tarjetas.length)
       mostrarTarjeta();
    else
@@ -58,7 +58,7 @@ function mostrarTarjeta() {
    document.querySelector('#test-tipo').textContent = tarjeta.tipo;
 
    respuesta.value = '';
-   respuesta.select();
+   respuesta.focus();
 
    tiempo = setInterval(descontar, 1000);
 }
