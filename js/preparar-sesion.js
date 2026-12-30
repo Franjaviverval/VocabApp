@@ -5,6 +5,7 @@ import { Tarjetas } from "./Datos.js";
 import { Repaso } from "./Datos.js";
 import { Sesion } from "./Datos.js";
 import { iniciarInicio } from "./inicio.js";
+import { iniciarRepaso } from "./repaso.js";
 
 let palabras;
 
@@ -15,19 +16,21 @@ document.querySelector('#repaso-disponibles').addEventListener('dragover', permi
 document.querySelector('#repaso-disponibles').addEventListener('drop', agregarADisponible);
 
 document.querySelector('#btn-volver').addEventListener('click', redirigirInicio);
-document.querySelector('#btn-subir-tiempo').addEventListener('click', () => incrementarTiempo(5));
-document.querySelector('#btn-bajar-tiempo').addEventListener('click', () => incrementarTiempo(-5));
+document.querySelector('#btn-subir-tiempo').addEventListener('click', () => { incrementarTiempo(5) });
+document.querySelector('#btn-bajar-tiempo').addEventListener('click', () => { incrementarTiempo(-5) });
 document.querySelector('#btn-repasar').addEventListener('click', redirigirRepasar);
 
 
 function incrementarTiempo(tiempo) {
    const segundos = document.querySelector('#repaso-segundos');
    const tiempoActual = Number(segundos.value) + tiempo;
+   segundos.value = tiempoActual;
 
    if (tiempoActual < 5)
       segundos.value = 5;
    else if (tiempoActual > 60)
       segundos.value = 60;
+
    Sesion.setTiempo(Number(segundos.value));
 }
 
@@ -191,7 +194,9 @@ function verificarRepaso() {
 }
 
 function redirigirRepasar() {
-   //TODO Ir a repasar
+   document.querySelector('#pantalla-4').style.display = 'none';
+   Sesion.setTiempo(Number(document.querySelector('#repaso-segundos').value));
+   iniciarRepaso();
 }
 
 export async function iniciarPrepararSesion() {

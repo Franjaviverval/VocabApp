@@ -221,6 +221,38 @@ th {
     }
 }
 
+.test__info {
+    width: 90dvw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+}
+
+.test-contador {
+    border: 1px solid var(--color-negrita);
+    padding: 30px;
+}
+
+.test-tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+
+    div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+}
+
+#resultado {
+    flex-direction: column;
+    align-items: center;
+}
+
 /* 
 Si no tengo tiempo de ir tocando esta parte puedo borrarlo sin problema, pero no se vera bien en pantalla pequeña
 Si me sobra tiempo puedo revisar esta parte pero no es ra.

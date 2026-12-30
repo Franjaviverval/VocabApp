@@ -229,7 +229,7 @@ export class Sesion {
    }
 
    static getFecha() {
-      if (!this.sesion) return "";
+      if (!this.sesion || !this.sesion.fecha) return '';
       return formatearFecha(new Date(this.sesion.fecha)).fecha;
    }
 
