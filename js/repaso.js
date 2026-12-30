@@ -16,11 +16,17 @@ let tiempo;
 let contador;
 
 document.querySelector('#btn-siguiente').addEventListener('click', siguienteTarjeta);
-document.querySelector('#btn-finalizar').addEventListener('click', redirigirFinal);
+document.querySelector('#btn-finalizar').addEventListener('click', finalizar);
 respuesta.form.addEventListener('submit', (e) => {
    e.preventDefault();   // evita que se recargue la página
    siguienteTarjeta();   // Enter = Siguiente
 });
+
+function finalizar() {
+   const confirmacion = window.confirm('¿Está seguro de finalizar el repaso?');
+   if (confirmacion)
+      redirigirFinal();
+}
 
 function marcarTiempo() {
    marcadorTiempo.textContent = String(Math.floor(contador / 60)).padStart(2, '0') + ':' + String(Math.floor(contador % 60)).padStart(2, '0');
@@ -68,10 +74,6 @@ function mostrarRepaso() {
 }
 
 function redirigirFinal() {
-   const confirmacion = window.confirm('¿Está seguro de finalizar el repaso?');
-   if (!confirmacion)
-      return;
-
    clearInterval(tiempo);
    respuestas.fill('', actual);
    document.querySelector('#pantalla-5').style.display = 'none';

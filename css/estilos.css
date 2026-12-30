@@ -248,6 +248,11 @@ th {
     }
 }
 
+#resultado {
+    flex-direction: column;
+    align-items: center;
+}
+
 /* 
 Si no tengo tiempo de ir tocando esta parte puedo borrarlo sin problema, pero no se vera bien en pantalla pequeña
 Si me sobra tiempo puedo revisar esta parte pero no es ra.
