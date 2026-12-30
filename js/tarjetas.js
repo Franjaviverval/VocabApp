@@ -11,14 +11,37 @@ const inputDificultad = document.querySelector('#tarjetas-dificultad');
 const btnGuardar = document.querySelector('#btn-guardar');
 const btnAtras = document.querySelector('#btn-atras');
 const tarjetasGuardadas = document.querySelector('#tarjetas-guardadas');
+const formulario = document.querySelector('#form-tarjetas');
 
 btnGuardar.addEventListener('click', guardarPalabra);
 btnAtras.addEventListener('click', redirigirInicio);
 inputPalabra.addEventListener('input', validarFormulario);
 inputTraduccion.addEventListener('input', validarFormulario);
 inputCategoria.addEventListener('change', validarFormulario);
-inputDificultad.addEventListener('keydown', validarTeclas);
-inputDificultad.addEventListener('input', validarFormulario);
+
+inputDificultad.addEventListener('input', validarFormulario); //Validamos con cada input
+inputDificultad.addEventListener('beforeinput', (e) => { //Vigilamos que solo se pueda escribir 1 caracter y que sea del 1 al 5
+   const entrada = e.data;
+   if (entrada === null)
+      return;
+
+   if (isNaN(entrada) || Number(entrada) < 1 || Number(entrada) > 5)  //si tecla rara o no es un numero del 1 al 5
+      e.preventDefault();                                                                 //impedimos que haga nada
+   else if (e.target.value.length !== 0) { //si ya habia algo en el input, lo machacamos por el nuevo valor
+      e.preventDefault();
+      e.target.value = entrada;
+   }
+});
+
+formulario.addEventListener('keydown', (e) => { //Si pulsamos enter estando en el formulario, si se puede se guarda
+   if (e.key === 'Enter') { //Si la tecla es Enter validamos el formulario y si se activa el boton guardar lo clicamos
+      e.preventDefault();
+
+      if (!btnGuardar.disabled)
+         btnGuardar.click();
+      validarFormulario();
+   }
+});
 
 let guardadosPendientes = 0;
 
@@ -102,24 +125,6 @@ function validarFormulario() {
       btnGuardar.disabled = false;
    else
       btnGuardar.disabled = true;
-}
-
-function validarTeclas(e) {
-   if (e.key === 'Enter') { //Si la tecla es Enter validamos el formulario y si se activa el boton guardar lo clicamos
-      e.preventDefault();
-      validarFormulario();
-
-      if (!btnGuardar.disabled)
-         btnGuardar.click();
-   }
-   else if (e.key !== 'Tab') {  //Si no, fuera tab validamos si no, consultamos si es un digito del 1 al 5 y de serlo le añadimos ese valor al value
-      e.preventDefault();
-
-      if (['1', '2', '3', '4', '5'].includes(e.key))
-         inputDificultad.value = e.key;
-   }
-
-   validarFormulario();
 }
 
 function mostrarTarjetas() {
