@@ -161,6 +161,7 @@ export class Repaso {
    //Publico
    static async guardar(tarjetas) {
       const necesarias = Math.ceil(tarjetas.length / this.limite); //Calculamos cuantas cookies necesitamos para guardar nuestras tarjetas
+      await esperar(1); // Al menos tendra algo de asincronia como pide el ejercicio
 
       for (let i = 0; i < necesarias; i++) {
          const inicio = i * this.limite;
@@ -168,7 +169,6 @@ export class Repaso {
 
          setCookie(`${this.usuarioActual}#re#${i}`, JSON.stringify(grupo), 90);
       }
-      await esperar(1); // Al menos tendra algo de asincronia como pide el ejercicio
       setCookie(`${this.usuarioActual}#re#${necesarias}`, "", -90); //Borrar las cookies sobrantes
    }
 

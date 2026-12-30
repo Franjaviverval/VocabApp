@@ -34,7 +34,8 @@ inputDificultad.addEventListener('beforeinput', (e) => { //Vigilamos que solo se
 });
 
 formulario.addEventListener('keydown', (e) => { //Si pulsamos enter estando en el formulario, si se puede se guarda
-   if (e.key === 'Enter') { //Si la tecla es Enter validamos el formulario y si se activa el boton guardar lo clicamos
+   if (e.key === 'Enter' && e.target != btnAtras) {  //matizamos que no sea sobre el boton entrar para que ese boton tenga su comportamiento natural
+      //Si la tecla es Enter validamos el formulario y si se activa el boton guardar lo clicamos
       e.preventDefault();
 
       if (!btnGuardar.disabled)

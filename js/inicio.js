@@ -20,9 +20,7 @@ function mostrarInicio() {
 
 function cargarDatos() {
    document.querySelector('.nombre-usuario').textContent = Usuario.getNombre();
-
-   document.querySelector('.fecha').textContent = Usuario.getFecha();
-   Usuario.setFecha();
+      
    Sesion.cargarSesion();
    if (Sesion.getFecha())
       document.querySelector('.resumen').textContent = `Último repaso: ${Sesion.getAciertos()} de ${Sesion.getTotal()} aciertos (${Sesion.getFecha()})`;

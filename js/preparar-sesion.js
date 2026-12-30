@@ -145,11 +145,15 @@ function eliminarPalabra(indice) {
 }
 
 async function mover(indice, tipo, destino = -1) {
+   if (!Tarjetas.getTarjeta(indice)) // Siempre deberia existir el indice, pero nos aseguramos por si acaso
+       return;
+
+   const posicion = palabras[tipo].indexOf(destino);
    eliminarPalabra(indice);
    if (destino < 0)
       palabras[tipo].push(indice); //si no se especifica lo ponemos al final
    else
-      palabras[tipo].splice(palabras[tipo].indexOf(destino), 0, indice);
+      palabras[tipo].splice(posicion, 0, indice);
 
    mostrarTarjetas();
    mostrarEscogidos();
@@ -165,7 +169,7 @@ function agregarAEscogido(e) {
 function agregarADisponible(e) {
    e.preventDefault();
    const origen = Number(e.dataTransfer.getData('text/plain'));
-   mover(origen, Tarjetas.getTarjeta(origen).tipo, -1);
+   mover(origen, Tarjetas.getTarjeta(origen)?.tipo, -1); //con el ? evitamos errores, se marcara undefined
 }
 
 function permitirDrop(e) {
@@ -181,6 +185,7 @@ async function mostrarPreparacion() {
    document.querySelector('#repaso-selector').disabled = false;
    document.querySelector('.repaso-cargando').style.display = 'none';
    document.querySelector('#form-repaso').style.display = 'flex';
+   document.querySelector('#repaso-segundos').value = Sesion.getTiempo() || 20; //Recogemos el ultimo tiempo guardado o 20 por defecto
    mostrarTarjetas();
    mostrarEscogidos();
 }

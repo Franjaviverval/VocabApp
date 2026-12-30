@@ -6,7 +6,7 @@ let temporizador;
 
 //Eventos a manejar
 function teclasPulsadas(e) {
-    if (e.ctrlKey && e.key === 'F10'){
+    if (e.ctrlKey && e.key === 'F10') {
         e.preventDefault();
         cargarAcceso();
     }
@@ -28,7 +28,7 @@ function mostrarAcceso() {
     document.querySelector('#acceso-error').style.display = 'none';
 }
 
-function ocultarBienvenida(){
+function ocultarBienvenida() {
     document.querySelector('#pantalla-1').style.display = 'none';
 }
 
@@ -69,14 +69,18 @@ function verificaEscrito(e) {
         document.querySelector('#acceso-error').style.display = 'none';
 }
 
-function validarFormulario() {  
+function validarFormulario() {
     const entrada = document.querySelector('#acceso-usuario').value;
 
     if (esValido(entrada)) {
         document.querySelector('#acceso-error').style.display = 'none';
-       ocultarBienvenida();
-       Usuario.cargarUsuario(entrada.toLowerCase());
-       iniciarInicio();
+        ocultarBienvenida();
+        Usuario.cargarUsuario(entrada.toLowerCase());
+
+        document.querySelector('.fecha').textContent = Usuario.getFecha();
+        Usuario.setFecha();
+        
+        iniciarInicio();
     }
     else {
         document.querySelector('#acceso-error').style.display = 'block';
