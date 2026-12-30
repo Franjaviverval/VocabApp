@@ -194,7 +194,8 @@ function verificarRepaso() {
 }
 
 function redirigirRepasar() {
-    document.querySelector('#pantalla-4').style.display = 'none';
+   document.querySelector('#pantalla-4').style.display = 'none';
+   Sesion.setTiempo(Number(document.querySelector('#repaso-segundos').value));
    iniciarRepaso();
 }
 

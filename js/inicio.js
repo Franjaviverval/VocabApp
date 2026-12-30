@@ -17,7 +17,7 @@ function cargarDatos() {
 
    document.querySelector('.fecha').textContent = Usuario.getFecha();
    Usuario.setFecha();
-   Sesion.cargarDatos();
+   Sesion.cargarSesion();
    if (Sesion.getFecha()) {
       document.querySelector('.resumen').textContent = `Último repaso: ${Sesion.getAciertos()} de ${Sesion.getTotal()} aciertos (${Sesion.getFecha()})`;
    }
@@ -41,5 +41,4 @@ function redirigirRepaso() {
 export function iniciarInicio() {
    mostrarInicio();
    cargarDatos();
-
 }
