@@ -120,7 +120,7 @@ function mostrarEscogidos() {
          e.preventDefault();
          e.stopPropagation()
 
-         const origen = Number(e.dataTransfer.getData('text/plain'));
+         const origen = parseInt(e.dataTransfer.getData('text/plain'));
          const destino = indices[i];
 
          if (origen !== destino)//Evitar problemas si se suelta sobre si misma.
@@ -162,13 +162,13 @@ async function mover(indice, tipo, destino = -1) {
 
 function agregarAEscogido(e) {
    e.preventDefault();
-   const origen = Number(e.dataTransfer.getData('text/plain'));
+   const origen = parseInt(e.dataTransfer.getData('text/plain'));
    mover(origen, 'Escogido', -1);
 }
 
 function agregarADisponible(e) {
    e.preventDefault();
-   const origen = Number(e.dataTransfer.getData('text/plain'));
+   const origen = parseInt(e.dataTransfer.getData('text/plain'));
    mover(origen, Tarjetas.getTarjeta(origen)?.tipo, -1); //con el ? evitamos errores, se marcara undefined
 }
 

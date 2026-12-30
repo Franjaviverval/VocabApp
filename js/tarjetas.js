@@ -25,7 +25,7 @@ inputDificultad.addEventListener('beforeinput', (e) => { //Vigilamos que solo se
    if (entrada === null)
       return;
 
-   if (isNaN(entrada) || Number(entrada) < 1 || Number(entrada) > 5)  //si tecla rara o no es un numero del 1 al 5
+   if (!/^[1-5]$/.test(entrada))  //si lo intrucido no es un numero del 1 al 5
       e.preventDefault();                                                                 //impedimos que haga nada
    else if (e.target.value.length !== 0) { //si ya habia algo en el input, lo machacamos por el nuevo valor
       e.preventDefault();
