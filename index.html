@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VocabApp</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/icono.svg">
     <link rel="stylesheet" href="css/estilos.css">
     <script type="module" src="js/main.js"></script>
 </head>
@@ -68,7 +69,8 @@
                         <option value="Expresion" class="form__option">Expresión</option>
                     </select>
                     <label for="tarjetas-dificultad" class="form__label">Dificultad</label>
-                    <input type="text" name="dificultad" id="tarjetas-dificultad" class="form__input" placeholder="1 - 5">
+                    <input type="text" name="dificultad" id="tarjetas-dificultad" class="form__input"
+                        placeholder="1 - 5">
                     <nav class="form__nav nav-horizontal">
                         <button type="button" class="boton" id="btn-atras">Atrás</button>
                         <button type="button" class="boton" id="btn-guardar" disabled>Guardar</button>
@@ -136,7 +138,7 @@
             <article class="form-contenedor">
                 <form class="form--repaso" id="form-repaso">
                     <div>
-                        <label class="form__label">Tiempo por tarjeta (segundos)</label>
+                        <label for="repaso-segundos" class="form__label">Tiempo por tarjeta (segundos)</label>
                         <input type="text" name="repaso-segundos" id="repaso-segundos" class="form__input" value="20"
                             disabled>
                         <article class="subir-bajar">
