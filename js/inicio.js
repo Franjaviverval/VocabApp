@@ -1,8 +1,8 @@
 "use strict"
 
-import { Usuario } from "./Datos.js";
-import { Sesion } from "./Datos.js";
-import { Tarjetas } from "./Datos.js";
+import { Usuario } from "./datos.js";
+import { Sesion } from "./datos.js";
+import { Tarjetas } from "./datos.js";
 import { iniciarTarjetas } from "./tarjetas.js";
 import { iniciarPrepararSesion } from "./preparar-sesion.js";
 
@@ -20,7 +20,7 @@ function mostrarInicio() {
 
 function cargarDatos() {
    document.querySelector('.nombre-usuario').textContent = Usuario.getNombre();
-      
+
    Sesion.cargarSesion();
    if (Sesion.getFecha())
       document.querySelector('.resumen').textContent = `Último repaso: ${Sesion.getAciertos()} de ${Sesion.getTotal()} aciertos (${Sesion.getFecha()})`;

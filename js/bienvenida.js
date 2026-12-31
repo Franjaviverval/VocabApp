@@ -1,6 +1,6 @@
 "use strict"
 import { iniciarInicio } from "./inicio.js";
-import { Usuario } from "./Datos.js";
+import { Usuario } from "./datos.js";
 
 let temporizador;
 
@@ -79,7 +79,7 @@ function validarFormulario() {
 
         document.querySelector('.fecha').textContent = Usuario.getFecha();
         Usuario.setFecha();
-        
+
         iniciarInicio();
     }
     else {

@@ -1,6 +1,6 @@
 "use strict"
 
-import { Tarjetas } from "./Datos.js";
+import { Tarjetas } from "./datos.js";
 import { esperar } from "./utilidades.js";
 import { iniciarInicio } from "./inicio.js";
 

@@ -1,9 +1,9 @@
 "use strict"
 
 import { esperar } from "./utilidades.js";
-import { Tarjetas } from "./Datos.js";
-import { Repaso } from "./Datos.js";
-import { Sesion } from "./Datos.js";
+import { Tarjetas } from "./datos.js";
+import { Repaso } from "./datos.js";
+import { Sesion } from "./datos.js";
 import { iniciarInicio } from "./inicio.js";
 import { iniciarRepaso } from "./repaso.js";
 
@@ -146,7 +146,7 @@ function eliminarPalabra(indice) {
 
 async function mover(indice, tipo, destino = -1) {
    if (!Tarjetas.getTarjeta(indice)) // Siempre deberia existir el indice, pero nos aseguramos por si acaso
-       return;
+      return;
 
    const posicion = palabras[tipo].indexOf(destino);
    eliminarPalabra(indice);

@@ -1,7 +1,7 @@
 "use strict"
 
-import { Sesion } from "./Datos.js";
-import { Tarjetas } from "./Datos.js";
+import { Sesion } from "./datos.js";
+import { Tarjetas } from "./datos.js";
 import { iniciarInicio } from "./inicio.js";
 
 const datos = document.querySelector('#resultados__datos');

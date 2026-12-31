@@ -1,8 +1,8 @@
 "use strict"
 
-import { Repaso } from "./Datos.js";
-import { Tarjetas } from "./Datos.js";
-import { Sesion } from "./Datos.js";
+import { Repaso } from "./datos.js";
+import { Tarjetas } from "./datos.js";
+import { Sesion } from "./datos.js";
 import { iniciarResultados } from "./resultados.js";
 
 const marcadorIndice = document.querySelector('#test__indice');
