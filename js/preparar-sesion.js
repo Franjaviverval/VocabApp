@@ -148,8 +148,8 @@ async function mover(indice, tipo, destino = -1) {
    if (!Tarjetas.getTarjeta(indice)) // Siempre deberia existir el indice, pero nos aseguramos por si acaso
       return;
 
-   const posicion = palabras[tipo].indexOf(destino);
-   eliminarPalabra(indice);
+      eliminarPalabra(indice);
+      const posicion = palabras[tipo].indexOf(destino);
    if (destino < 0)
       palabras[tipo].push(indice); //si no se especifica lo ponemos al final
    else
