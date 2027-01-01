@@ -47,10 +47,10 @@ formulario.addEventListener('keydown', (e) => { //Si pulsamos enter estando en e
 let guardadosPendientes = 0;
 
 async function cargarListado(retraso = false) {
+   document.querySelector('.tarjetas tbody').textContent = ''; //Evita que se cargue multiples veces
    if (retraso)
       await esperar(4000); //Espermos 4sg y despues proseguimos ejecutando el resto de la funcion
    Tarjetas.cargarTarjetas();
-   document.querySelector('.tarjetas tbody').textContent = ''; //Evita que se cargue multiples veces
    for (let i = 0; i < Tarjetas.getNumeroTarjetas(); i++) {
       const tarjeta = Tarjetas.getTarjeta(i);
 
