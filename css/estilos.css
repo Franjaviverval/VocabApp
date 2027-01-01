@@ -164,7 +164,7 @@ th {
         gap: 20px;
         padding: 30px;
         border: var(--borde-fino);
-        height: 50dvh;
+        height: 50dvh;        
     }
 
     .form--tabla {
@@ -348,7 +348,7 @@ Si me sobra tiempo puedo revisar esta parte pero no es ra.
         }
 
         .tarjetas__lista {
-            max-height: 25dvh;
+            max-height: 100%;
         }
 
         .tarjetas__elemento {
